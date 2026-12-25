@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "aeroapi-python"
 dynamic = ["version"]
-description = ''
+description = 'Python client for FlightAware AeroAPI'
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
@@ -29,9 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://github.com/Deren Singh/aeroapi-python#readme"
-Issues = "https://github.com/Deren Singh/aeroapi-python/issues"
-Source = "https://github.com/Deren Singh/aeroapi-python"
+Documentation = "https://github.com/derens99/aeroapi-python#readme"
+Issues = "https://github.com/derens99/aeroapi-python/issues"
+Source = "https://github.com/derens99/aeroapi-python"
 
 [tool.hatch.version]
 path = "src/aeroapi_python/__about__.py"

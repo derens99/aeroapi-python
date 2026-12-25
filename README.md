@@ -1,87 +1,45 @@
-![Pytest](https://github.com/derens99/aeroapi-python/workflows/Run%20pytest/badge.svg)
+# AeroAPI Python
 
-# AeroApi Python
+[![Tests](https://github.com/derens99/aeroapi-python/actions/workflows/tests.yml/badge.svg)](https://github.com/derens99/aeroapi-python/actions/workflows/tests.yml)
 
-Python wrapper for the FlightAware's AeroAPI
+A Python client for [FlightAware AeroAPI](https://flightaware.com/aeroapi).
+Look up airports, flights, operators and historical flight data.
 
-## Description
+## Install the source version
 
-AeroAPI (formerly FlightXML) is FlightAware's live flight data API that provides powerful, reliable information about real-time and historical flight information. This Python wrapper allows for easier interaction with the AeroAPI from Python applications.
+The example below targets this repository. The older package on PyPI has a different version history.
 
-## FlightAware AeroAPI Reference
-[AeroAPI](https://flightaware.com/aeroapi)
-
-## Installation
-
-```bash
-pip install aeroapi-python
-```
-    
-### Using test pypi, install with this command.
-```bash
-pip install --index-url https://pypi.org/simple/ --extra-index-url https://test.pypi.org/simple/ aeroapi-python
+```sh
+uv add "aeroapi-python @ git+https://github.com/derens99/aeroapi-python.git@main"
 ```
 
-## Usage
+## Look up an airport
 
-### AeroAPI Class
-The AeroAPI class is the main class for interacting with the FlightAware AeroAPI. It provides access to various resources such as airports, operators, flights, and more.
-
-#### Initialization
-To use the AeroAPI class, you need to create an instance of it by passing your API key as an argument to the constructor:
+Set `AEROAPI_KEY` in your environment. Running the example sends one request
+to FlightAware and may count toward your plan usage.
 
 ```python
-from AeroAPI import AeroAPI
+import os
 
-api_key = 'your-api-key'
-aeroapi = AeroAPI(api_key)
+from aeroapi_python.AeroAPI import AeroAPI
+
+client = AeroAPI(os.environ["AEROAPI_KEY"])
+try:
+    airport = client.airports.get_airport("KLAX")
+    if airport is None:
+        raise RuntimeError("FlightAware did not return an airport")
+    print(airport)
+finally:
+    client.api_caller.session.close()
 ```
 
-### Airports
-The Airports class provides methods for retrieving information about airports. You can access an instance of the Airports class through the airports attribute of the AeroAPI instance:
+See the [airport methods](src/aeroapi_python/Airports.py) for arrivals,
+departures, nearby airports and weather. The [examples](examples/) also cover
+flights, history and operators.
 
-```python
-airports = aeroapi.airports
-```
+## Run the offline tests
 
-#### Methods
+From a checkout, run `uv sync --locked --group dev` and `uv run pytest`.
+The tests mock HTTP and require no account or API key.
 
-- get_airport_info(airport_code: str) -> dict: Returns information about the specified airport.
-    
-    ```python
-    airport_info = airports.get_airport_info('KLAX')
-    ```
-
-- search_airports(query: str) -> list: Searches for airports that match the specified query.
-    
-    ```python
-    airport_list = airports.search_airports('Los Angeles')
-    ```
-
-- get_nearby_airports(latitude: float, longitude: float, radius: int) -> list: Returns a list of airports near the specified latitude and longitude within the specified radius.
-    
-    ```python
-    airport_list = airports.get_nearby_airports(33.9425, -118.408056, 10)
-    ```
-
-#### Example Usage
-
-```python 
-from AeroAPI import AeroAPI
-
-api_key = 'your-api-key'
-aeroapi = AeroAPI(api_key)
-
-airports = aeroapi.airports
-airport_info = airports.get_airport_info('KLAX')
-
-print(airport_info)
-```
-
-## License
-
-[MIT](https://choosealicense.com/licenses/mit/)
-
-## Authors
-
-- [@derens99](https://www.github.com/derens99)
+[MIT license](LICENSE.txt) · [Deren Singh](https://github.com/derens99)
